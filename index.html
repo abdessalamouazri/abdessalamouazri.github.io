@@ -19,6 +19,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
   try { const t = localStorage.getItem("theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  (() => {
+    let l = new URLSearchParams(location.search).get("lang");
+    if (l !== "fr" && l !== "en") { try { l = localStorage.getItem("lang"); } catch (e) {} }
+    if (l !== "fr" && l !== "en") l = /^fr/i.test(navigator.language || "") ? "fr" : "en";
+    document.documentElement.lang = l;
+  })();
 </script>
 <script type="application/ld+json">
 {
@@ -123,6 +129,8 @@
   .bar nav a[aria-current="true"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1.5px; text-underline-offset: 0.45em; }
   .theme-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink-soft); transition: background-color 0.18s ease-out, color 0.18s ease-out; }
   .theme-btn:hover { background: var(--highlight); color: var(--ink); }
+  .lang-btn { min-width: 44px; height: 44px; padding: 0 0.5rem; border-radius: 8px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.04em; color: var(--ink-soft); transition: background-color 0.18s ease-out, color 0.18s ease-out; }
+  .lang-btn:hover { background: var(--highlight); color: var(--ink); }
   .theme-btn .sun { display: none; }
   :root[data-theme="dark"] .theme-btn .sun { display: block; }
   :root[data-theme="dark"] .theme-btn .moon { display: none; }
@@ -214,6 +222,7 @@
   .foot-meta a, .foot-meta span { min-height: 44px; display: inline-flex; align-items: center; }
 
   /* motion: one entrance on load, nothing else */
+  html[lang="fr"]:not(.i18n-ready) body { visibility: hidden; }
   .rv { opacity: 0; transform: translateY(10px); animation: rise 0.7s var(--ease) forwards; }
   .rv2 { animation-delay: 0.08s } .rv3 { animation-delay: 0.16s }
   @keyframes rise { to { opacity: 1; transform: none } }
@@ -246,7 +255,7 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main" data-i18n="t0">Skip to content</a>
 
 <div class="bar" id="bar">
   <div class="wrap">
@@ -255,11 +264,12 @@
       <span>Abdessalam Ouazri</span>
     </a>
     <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#projects">Projects</a>
-      <a href="#background">Background</a>
+      <a href="#work" data-i18n="t1">Work</a>
+      <a href="#projects" data-i18n="t2">Projects</a>
+      <a href="#background" data-i18n="t3">Background</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="lang-btn" id="langBtn" type="button" lang="fr" aria-label="Lire en français">FR</button>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark mode">
       <svg class="moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -268,12 +278,12 @@
 </div>
 
 <header class="hero wrap" id="top">
-  <p class="status rv"><b>Available</b> for a PFE internship, February to July 2027, in Casablanca.</p>
-  <h1 class="rv rv2">Hi, I'm Abdessalam. I study AI &amp; Data Science at EMSI Casablanca, I run <a href="https://maloi.ma">maloi.ma</a>, and I built the <a href="#srm">fraud-detection platform</a> SRM Casablanca-Settat uses in the field. <span class="soft">I'm looking for a team where I can ship something real.</span></h1>
+  <p class="status rv" data-i18n="t4"><b>Available</b> for a PFE internship, February to July 2027, in Casablanca.</p>
+  <h1 class="rv rv2" data-i18n="t5">Hi, I'm Abdessalam. I study AI &amp; Data Science at EMSI Casablanca, I run <a href="https://maloi.ma">maloi.ma</a>, and I built the <a href="#srm">fraud-detection platform</a> SRM Casablanca-Settat uses in the field. <span class="soft">I'm looking for a team where I can ship something real.</span></h1>
   <div class="hero-row rv rv3">
-    <a class="btn btn-cta" href="mailto:ouazri.abdessalam01@gmail.com?subject=PFE%202027">Email me</a>
+    <a class="btn btn-cta" href="mailto:ouazri.abdessalam01@gmail.com?subject=PFE%202027" data-i18n="t6">Email me</a>
     <div class="inline-links">
-      <a href="#work">See my work</a>
+      <a href="#work" data-i18n="t7">See my work</a>
       <a href="https://github.com/abdessalamouazri">GitHub</a>
     </div>
   </div>
@@ -282,25 +292,25 @@
 <main id="main">
   <section id="work">
     <div class="wrap sec">
-      <h2>Work</h2>
+      <h2 data-i18n="t1">Work</h2>
       <div class="work">
         <article class="entry">
           <h3><a href="https://maloi.ma">maloi.ma</a></h3>
-          <p class="meta"><b>Founder</b> · Legal tech · Ongoing</p>
-          <p class="body">Moroccan law is spread across PDFs and official bulletins. Maloi structures it into one free, searchable platform in French and Arabic. AI search (RAG) is in development.</p>
+          <p class="meta" data-i18n="t8"><b>Founder</b> · Legal tech · Ongoing</p>
+          <p class="body" data-i18n="t9">Moroccan law is spread across PDFs and official bulletins. Maloi structures it into one free, searchable platform in French and Arabic. AI search (RAG) is in development.</p>
           <dl class="figures">
-            <div><dt>laws structured</dt><dd>552</dd></div>
-            <div><dt>articles searchable</dt><dd>33,075</dd></div>
-            <div><dt>legal categories</dt><dd>23</dd></div>
+            <div><dt data-i18n="t10">laws structured</dt><dd>552</dd></div>
+            <div><dt data-i18n="t12">articles searchable</dt><dd data-i18n="t11">33,075</dd></div>
+            <div><dt data-i18n="t13">legal categories</dt><dd>23</dd></div>
           </dl>
-          <p class="stack">Next.js, PostgreSQL, Python data pipeline</p>
-          <a class="more" href="https://maloi.ma">Visit maloi.ma</a>
+          <p class="stack" data-i18n="t14">Next.js, PostgreSQL, Python data pipeline</p>
+          <a class="more" href="https://maloi.ma" data-i18n="t15">Visit maloi.ma</a>
         </article>
 
         <article class="entry" id="srm">
-          <h3>Meter fraud detection</h3>
-          <p class="meta"><b>Engineer</b> · SRM Casablanca-Settat · In production</p>
-          <p class="body">An image-analysis platform that helps field agents detect meter fraud at the regional water and electricity utility. I built it end to end while studying: the API, the dashboard and the mobile app. It is deployed and used in the field.</p>
+          <h3 data-i18n="t16">Meter fraud detection</h3>
+          <p class="meta" data-i18n="t17"><b>Engineer</b> · SRM Casablanca-Settat · In production</p>
+          <p class="body" data-i18n="t18">An image-analysis platform that helps field agents detect meter fraud at the regional water and electricity utility. I built it end to end while studying: the API, the dashboard and the mobile app. It is deployed and used in the field.</p>
           <p class="stack">Spring Boot (Kotlin), Angular, Flutter</p>
         </article>
       </div>
@@ -309,37 +319,37 @@
 
   <section id="projects">
     <div class="wrap sec">
-      <h2>Projects</h2>
+      <h2 data-i18n="t2">Projects</h2>
       <ul class="projects">
         <li><a href="https://github.com/abdessalamouazri/taxi-demand-intelligence">
           <span class="name">taxi-demand-intelligence</span>
           <span class="tech">Kafka, Spark, Delta Lake, MLflow, Airflow</span>
-          <span class="desc">Big Data platform that forecasts NYC taxi demand, built on a Lambda and medallion architecture.</span>
+          <span class="desc" data-i18n="t19">Big Data platform that forecasts NYC taxi demand, built on a Lambda and medallion architecture.</span>
         </a></li>
         <li><a href="https://github.com/abdessalamouazri/hospital-fl">
           <span class="name">hospital-fl</span>
           <span class="tech">Flower, PyTorch, TypeScript</span>
-          <span class="desc">Transparent federated learning on heart-disease data across five hospitals.</span>
+          <span class="desc" data-i18n="t20">Transparent federated learning on heart-disease data across five hospitals.</span>
         </a></li>
         <li><a href="https://github.com/abdessalamouazri/infrasentinel">
           <span class="name">infrasentinel</span>
-          <span class="tech">LoRaWAN, time series, GIS</span>
-          <span class="desc">IoT agent that detects leaks and cracks in infrastructure, locates them and plans inspections.</span>
+          <span class="tech" data-i18n="t21">LoRaWAN, time series, GIS</span>
+          <span class="desc" data-i18n="t22">IoT agent that detects leaks and cracks in infrastructure, locates them and plans inspections.</span>
         </a></li>
         <li><a href="https://github.com/abdessalamouazri/NeuraPDF">
           <span class="name">NeuraPDF</span>
           <span class="tech">Svelte, embeddings, LLM</span>
-          <span class="desc">Upload PDFs and ask them questions in plain language.</span>
+          <span class="desc" data-i18n="t23">Upload PDFs and ask them questions in plain language.</span>
         </a></li>
         <li><a href="https://github.com/abdessalamouazri/sila">
           <span class="name">sila</span>
           <span class="tech">Flutter, Dart</span>
-          <span class="desc">A quiet mobile app for acts of generosity: give, wait, connect.</span>
+          <span class="desc" data-i18n="t24">A quiet mobile app for acts of generosity: give, wait, connect.</span>
         </a></li>
         <li><a href="https://github.com/abdessalamouazri/nmap-vis">
           <span class="name">nmap-vis</span>
           <span class="tech">TypeScript</span>
-          <span class="desc">Visual interface for Nmap. Build scans visually and watch results on a radar.</span>
+          <span class="desc" data-i18n="t25">Visual interface for Nmap. Build scans visually and watch results on a radar.</span>
         </a></li>
       </ul>
     </div>
@@ -347,17 +357,17 @@
 
   <section id="background">
     <div class="wrap sec">
-      <h2>Background</h2>
+      <h2 data-i18n="t3">Background</h2>
       <div>
         <ol class="timeline">
-          <li><p class="when">2027</p><div><h3>Engineering degree, EMSI Casablanca</h3><p>AI &amp; Data Science track. Final year.</p></div></li>
-          <li><p class="when">Ongoing</p><div><h3>Founder, maloi.ma</h3><p>Moroccan law as a free, searchable platform.</p></div></li>
-          <li><p class="when">In production</p><div><h3>Engineer, SRM Casablanca-Settat</h3><p>Fraud-detection platform: API, dashboard and field app.</p></div></li>
+          <li><p class="when">2027</p><div><h3 data-i18n="t26">Engineering degree, EMSI Casablanca</h3><p data-i18n="t27">AI &amp; Data Science track. Final year.</p></div></li>
+          <li><p class="when" data-i18n="t28">Ongoing</p><div><h3>Founder, maloi.ma</h3><p data-i18n="t29">Moroccan law as a free, searchable platform.</p></div></li>
+          <li><p class="when" data-i18n="t30">In production</p><div><h3 data-i18n="t31">Engineer, SRM Casablanca-Settat</h3><p data-i18n="t32">Fraud-detection platform: API, dashboard and field app.</p></div></li>
         </ol>
         <div class="stack-grid">
-          <div><h3>AI and data</h3><p>Python, PyTorch, scikit-learn, Spark, Kafka, Airflow, MLflow, RAG, federated learning</p></div>
+          <div><h3 data-i18n="t33">AI and data</h3><p data-i18n="t34">Python, PyTorch, scikit-learn, Spark, Kafka, Airflow, MLflow, RAG, federated learning</p></div>
           <div><h3>Backend</h3><p>Spring Boot (Kotlin, Java), Node.js, TypeScript, PostgreSQL, Neo4j, microservices</p></div>
-          <div><h3>Frontend and mobile</h3><p>Angular, Next.js, React, Svelte, Flutter</p></div>
+          <div><h3 data-i18n="t35">Frontend and mobile</h3><p>Angular, Next.js, React, Svelte, Flutter</p></div>
           <div><h3>Ops</h3><p>Docker, Kubernetes, CI/CD, Grafana, Linux</p></div>
         </div>
       </div>
@@ -366,14 +376,14 @@
 </main>
 
 <footer class="wrap" id="contact">
-  <h2 class="lead">Have a PFE subject for February 2027?</h2>
-  <p class="sub">Email is the fastest way to reach me.</p>
+  <h2 class="lead" data-i18n="t36">Have a PFE subject for February 2027?</h2>
+  <p class="sub" data-i18n="t37">Email is the fastest way to reach me.</p>
   <div class="contact-row">
-    <a class="btn btn-cta" href="mailto:ouazri.abdessalam01@gmail.com?subject=PFE%202027">Email me</a>
+    <a class="btn btn-cta" href="mailto:ouazri.abdessalam01@gmail.com?subject=PFE%202027" data-i18n="t6">Email me</a>
     <button class="btn btn-ghost" type="button" id="copyBtn" data-email="ouazri.abdessalam01@gmail.com">
       <svg class="cp" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
       <svg class="ok" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>
-      <span id="copyLabel">Copy address</span>
+      <span id="copyLabel" data-i18n="t38">Copy address</span>
     </button>
     <span class="sr-only" id="copyStatus" aria-live="polite"></span>
   </div>
@@ -383,7 +393,7 @@
       <a href="tel:+212694610451">+212 694 610 451</a>
       <a href="https://github.com/abdessalamouazri">GitHub</a>
     </div>
-    <span>Casablanca, Morocco</span>
+    <span data-i18n="t39">Casablanca, Morocco</span>
   </div>
 </footer>
 
@@ -392,12 +402,97 @@
   const root = document.documentElement;
   root.classList.remove("no-js");
 
+  // language
+  const FR = {
+ "t0": "Aller au contenu",
+ "t1": "Réalisations",
+ "t2": "Projets",
+ "t3": "Parcours",
+ "t4": "<b>Disponible</b> pour un stage PFE, de février à juillet 2027, à Casablanca.",
+ "t5": "Bonjour, je suis Abdessalam. J'étudie l'IA et la Data Science à l'EMSI Casablanca, je dirige <a href=\"https://maloi.ma\">maloi.ma</a>, et j'ai conçu la <a href=\"#srm\">plateforme de détection de fraude</a> qu'utilise la SRM Casablanca-Settat sur le terrain. <span class=\"soft\">Je cherche une équipe avec qui livrer un vrai produit.</span>",
+ "t6": "M'écrire",
+ "t7": "Voir mes réalisations",
+ "t8": "<b>Fondateur</b> · Legal tech · En cours",
+ "t9": "Le droit marocain est dispersé entre des PDF et des bulletins officiels. Maloi le structure en une seule plateforme, gratuite et consultable, en français et en arabe. Une recherche par IA (RAG) est en développement.",
+ "t10": "lois structurées",
+ "t11": "33 075",
+ "t12": "articles consultables",
+ "t13": "catégories juridiques",
+ "t14": "Next.js, PostgreSQL, pipeline de données Python",
+ "t15": "Visiter maloi.ma",
+ "t16": "Détection de fraude sur compteurs",
+ "t17": "<b>Ingénieur</b> · SRM Casablanca-Settat · En production",
+ "t18": "Une plateforme d'analyse d'images qui aide les agents de terrain à détecter la fraude sur les compteurs d'eau et d'électricité de la régie régionale. Je l'ai réalisée de bout en bout pendant mes études : l'API, le tableau de bord et l'application mobile. Elle est déployée et utilisée sur le terrain.",
+ "t19": "Plateforme Big Data qui prévoit la demande de taxis à New York, sur une architecture Lambda et médaillon.",
+ "t20": "Apprentissage fédéré transparent sur des données de maladies cardiaques réparties entre cinq hôpitaux.",
+ "t21": "LoRaWAN, séries temporelles, SIG",
+ "t22": "Agent IoT qui détecte les fuites et les fissures dans les infrastructures, les localise et planifie les inspections.",
+ "t23": "Importez des PDF et interrogez-les en langage naturel.",
+ "t24": "Une application mobile discrète pour les gestes de générosité : donner, attendre, se retrouver.",
+ "t25": "Interface visuelle pour Nmap. Composez vos scans visuellement et suivez les résultats sur un radar.",
+ "t26": "Diplôme d'ingénieur, EMSI Casablanca",
+ "t27": "Filière IA et Data Science. Dernière année.",
+ "t28": "En cours",
+ "t29": "Le droit marocain dans une plateforme gratuite et consultable.",
+ "t30": "En production",
+ "t31": "Ingénieur, SRM Casablanca-Settat",
+ "t32": "Plateforme de détection de fraude : API, tableau de bord et application terrain.",
+ "t33": "IA et data",
+ "t34": "Python, PyTorch, scikit-learn, Spark, Kafka, Airflow, MLflow, RAG, apprentissage fédéré",
+ "t35": "Frontend et mobile",
+ "t36": "Vous avez un sujet de PFE pour février 2027 ?",
+ "t37": "L'e-mail est le moyen le plus rapide de me joindre.",
+ "t38": "Copier l'adresse",
+ "t39": "Casablanca, Maroc"
+};
+  const UI = {
+    en: { toLight: "Switch to light mode", toDark: "Switch to dark mode", copied: "Copied", copiedSr: "Email address copied",
+          title: "Abdessalam Ouazri · AI & Full-Stack Engineer",
+          desc: "Final-year AI & Data Science engineering student at EMSI Casablanca. Founder of maloi.ma. Built a fraud-detection platform in production at SRM Casablanca-Settat. Looking for a PFE from February 2027.",
+          mail: "PFE 2027" },
+    fr: { toLight: "Passer en mode clair", toDark: "Passer en mode sombre", copied: "Copiée", copiedSr: "Adresse e-mail copiée",
+          title: "Abdessalam Ouazri · Ingénieur IA & Full-Stack",
+          desc: "Élève ingénieur en dernière année d'IA et Data Science à l'EMSI Casablanca. Fondateur de maloi.ma. Auteur d'une plateforme de détection de fraude en production à la SRM Casablanca-Settat. Disponible pour un PFE dès février 2027.",
+          mail: "Stage PFE 2027" },
+  };
+  const nodes = [...document.querySelectorAll("[data-i18n]")];
+  const EN = {};
+  nodes.forEach((el) => { EN[el.dataset.i18n] ??= el.innerHTML; });
+  let lang = root.lang === "fr" ? "fr" : "en";
+  const T = (k) => UI[lang][k];
+  const langBtn = document.getElementById("langBtn");
+  const metaDesc = document.querySelector('meta[name="description"]');
+  const mailLinks = document.querySelectorAll('a.btn-cta[href^="mailto:"]');
+  const applyLang = (l) => {
+    lang = l;
+    root.lang = l;
+    const dict = l === "fr" ? FR : EN;
+    nodes.forEach((el) => { el.innerHTML = dict[el.dataset.i18n]; });
+    document.title = T("title");
+    metaDesc.setAttribute("content", T("desc"));
+    mailLinks.forEach((a) => { a.href = "mailto:ouazri.abdessalam01@gmail.com?subject=" + encodeURIComponent(T("mail")); });
+    const other = l === "fr" ? "en" : "fr";
+    langBtn.textContent = other.toUpperCase();
+    langBtn.lang = other;
+    langBtn.setAttribute("aria-label", other === "fr" ? "Lire en français" : "Read in English");
+    syncThemeLabel();
+  };
+  langBtn.addEventListener("click", () => {
+    const next = lang === "fr" ? "en" : "fr";
+    applyLang(next);
+    try { localStorage.setItem("lang", next); } catch (e) {}
+    const url = new URL(location.href);
+    url.searchParams.set("lang", next);
+    history.replaceState(null, "", url);
+  });
+
   // theme toggle
   const darkMq = matchMedia("(prefers-color-scheme: dark)");
   const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : darkMq.matches;
   const themeBtn = document.getElementById("themeBtn");
-  const syncThemeLabel = () => themeBtn.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
-  syncThemeLabel();
+  const syncThemeLabel = () => themeBtn.setAttribute("aria-label", isDark() ? T("toLight") : T("toDark"));
+  applyLang(lang);
+  root.classList.add("i18n-ready");
   themeBtn.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
     root.dataset.theme = next;
@@ -435,12 +530,12 @@
     try {
       await navigator.clipboard.writeText(copyBtn.dataset.email);
       copyBtn.classList.add("copied");
-      copyLabel.textContent = "Copied";
-      copyStatus.textContent = "Email address copied";
+      copyLabel.textContent = T("copied");
+      copyStatus.textContent = T("copiedSr");
       clearTimeout(copyTimer);
       copyTimer = setTimeout(() => {
         copyBtn.classList.remove("copied");
-        copyLabel.textContent = "Copy address";
+        copyLabel.innerHTML = lang === "fr" ? FR[copyLabel.dataset.i18n] : EN[copyLabel.dataset.i18n];
         copyStatus.textContent = "";
       }, 2000);
     } catch (e) {
