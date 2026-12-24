@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdessalam Ouazri — AI & Full-Stack Engineer</title>
+<meta name="description" content="Final-year AI & Data Science engineering student at EMSI Casablanca. Founder of maloi.ma. Built a fraud-detection platform in production at SRM Casablanca-Settat.">
+<meta property="og:title" content="Abdessalam Ouazri — AI & Full-Stack Engineer">
+<meta property="og:description" content="Founder of maloi.ma · Fraud-detection platform in production at SRM · Open to PFE Feb–Jul 2027">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://abdessalamouazri.github.io">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l3.5 8.5L28 7l-4.5 8L32 16l-8.5 1l4.5 8l-8.5-3.5L16 30l-3.5-8.5L4 25l4.5-8L0 16l8.5-1L4 7l8.5 3.5z' fill='%23a84b2f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: oklch(97.5% 0.008 85);
+    --ink: oklch(24% 0.015 60);
+    --ink-soft: oklch(42% 0.02 60);
+    --ink-faint: oklch(58% 0.018 65);
+    --accent: oklch(52% 0.13 40);       /* terracotta oxide */
+    --accent-deep: oklch(40% 0.11 40);
+    --green: oklch(45% 0.07 150);       /* zellige green */
+    --line: oklch(86% 0.015 75);
+    --line-soft: oklch(91% 0.01 80);
+    --highlight: oklch(94% 0.025 85);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: oklch(21% 0.012 60);
+      --ink: oklch(92% 0.012 80);
+      --ink-soft: oklch(76% 0.015 75);
+      --ink-faint: oklch(62% 0.015 70);
+      --accent: oklch(70% 0.11 45);
+      --accent-deep: oklch(78% 0.09 50);
+      --green: oklch(72% 0.07 150);
+      --line: oklch(32% 0.015 60);
+      --line-soft: oklch(27% 0.012 60);
+      --highlight: oklch(26% 0.02 65);
+    }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Archivo", sans-serif;
+    font-size: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent); color: var(--paper); }
+
+  .wrap {
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 3rem);
+  }
+  a { color: var(--accent); text-decoration-color: color-mix(in oklch, var(--accent) 40%, transparent); text-underline-offset: 3px; }
+  a:hover { color: var(--accent-deep); text-decoration-color: currentColor; }
+
+  h1, h2, .serif { font-family: "Fraunces", serif; }
+
+  /* ── header ─────────────────────────── */
+  header {
+    padding: clamp(3rem, 8vh, 6rem) 0 clamp(2.5rem, 6vh, 4.5rem);
+    position: relative;
+    overflow: hidden;
+  }
+  .star-field {
+    position: absolute;
+    top: -2rem; right: -3rem;
+    width: clamp(14rem, 30vw, 24rem);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+  .avail {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 1.75rem;
+  }
+  .avail::before {
+    content: "";
+    width: 0.5rem; height: 0.5rem;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: 0.35 } }
+  h1 {
+    font-size: clamp(2.4rem, 2rem + 3.5vw, 4.5rem);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .lede {
+    margin-top: 1.5rem;
+    max-width: 52ch;
+    font-size: clamp(1.05rem, 1rem + 0.4vw, 1.25rem);
+    color: var(--ink-soft);
+  }
+  .lede strong { color: var(--ink); font-weight: 600; }
+  nav.links {
+    margin-top: 2.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 1.75rem;
+    font-weight: 500;
+    font-size: 0.95rem;
+  }
+
+  /* ── section scaffolding ────────────── */
+  section { padding: clamp(2.5rem, 6vh, 4.5rem) 0; border-top: 1px solid var(--line); }
+  .sec-label {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 2.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .sec-label svg { flex: none; }
+
+  /* ── flagship work ──────────────────── */
+  .flagship { display: grid; gap: clamp(2.5rem, 5vh, 4rem); }
+  .flag {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: start;
+  }
+  .flag h2 {
+    font-size: clamp(1.6rem, 1.4rem + 1.2vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+  .flag h2 a { color: inherit; text-decoration: none; }
+  .flag h2 a:hover { color: var(--accent); }
+  .flag .role {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.6rem;
+  }
+  .flag p { margin-top: 1rem; color: var(--ink-soft); max-width: 48ch; }
+  .flag .cta { display: inline-block; margin-top: 1.1rem; font-weight: 500; font-size: 0.95rem; }
+  .facts { border-left: 2px solid var(--line); padding-left: clamp(1rem, 2.5vw, 1.75rem); display: grid; gap: 1.1rem; align-self: center; }
+  .fact .n {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+    font-weight: 600;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .fact .d { font-size: 0.85rem; color: var(--ink-faint); margin-top: 0.1rem; }
+  .stack-line { margin-top: 1.25rem; font-size: 0.85rem; color: var(--ink-faint); }
+  .stack-line b { color: var(--ink-soft); font-weight: 600; }
+
+  /* ── project index ──────────────────── */
+  .proj { border-top: 1px solid var(--line-soft); }
+  .proj:last-child { border-bottom: 1px solid var(--line-soft); }
+  .proj a {
+    display: grid;
+    grid-template-columns: minmax(9rem, 16rem) 1fr auto;
+    gap: 1rem 2rem;
+    align-items: baseline;
+    padding: 1.1rem 0.5rem;
+    color: inherit;
+    text-decoration: none;
+    transition: background 0.18s ease-out, padding 0.18s ease-out;
+  }
+  .proj a:hover { background: var(--highlight); padding-left: 1rem; }
+  .proj .name { font-family: "Fraunces", serif; font-size: 1.15rem; font-weight: 600; }
+  .proj .desc { color: var(--ink-soft); font-size: 0.95rem; }
+  .proj .tech { font-size: 0.8rem; color: var(--ink-faint); white-space: nowrap; }
+  .proj a:hover .name { color: var(--accent); }
+
+  /* ── stack ──────────────────────────── */
+  .stack-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 1.75rem 3rem;
+    max-width: 56rem;
+  }
+  .stack-grid h3 {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .stack-grid p { color: var(--ink-soft); font-size: 0.95rem; }
+
+  /* ── footer / contact ───────────────── */
+  footer { border-top: 1px solid var(--line); padding: clamp(2.5rem, 6vh, 4rem) 0 clamp(3rem, 7vh, 5rem); }
+  footer .big {
+    font-family: "Fraunces", serif;
+    font-size: clamp(1.6rem, 1.3rem + 1.8vw, 2.6rem);
+    font-weight: 500;
+    max-width: 24ch;
+    line-height: 1.2;
+  }
+  footer .big a { text-decoration: none; }
+  footer .big a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+  .foot-meta {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    font-size: 0.92rem;
+    color: var(--ink-faint);
+  }
+
+  /* ── reveal motion ──────────────────── */
+  .rv { opacity: 0; transform: translateY(14px); animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) forwards; }
+  .rv2 { animation-delay: 0.1s } .rv3 { animation-delay: 0.2s } .rv4 { animation-delay: 0.3s }
+  @keyframes rise { to { opacity: 1; transform: none } }
+  @media (prefers-reduced-motion: reduce) {
+    .rv { animation: none; opacity: 1; transform: none }
+    .avail::before { animation: none }
+    html { scroll-behavior: auto }
+  }
+
+  @media (max-width: 640px) {
+    .flag { grid-template-columns: 1fr; }
+    .facts { border-left: none; border-top: 2px solid var(--line); padding: 1.25rem 0 0; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2rem; }
+    .proj a { grid-template-columns: 1fr; gap: 0.25rem; }
+    .proj .tech { white-space: normal; }
+    .star-field { opacity: 0.25; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <!-- khatam (eight-pointed star) field -->
+  <svg class="star-field" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+    <defs>
+      <path id="khatam" d="M0 -26 L6.8 -9.2 L24 -16 L16.4 0.6 L26 7 L9.4 10.4 L10 26 L0 14 L-10 26 L-9.4 10.4 L-26 7 L-16.4 0.6 L-24 -16 L-6.8 -9.2 Z"/>
+    </defs>
+    <g stroke="var(--accent)" stroke-width="1.1" opacity="0.5">
+      <use href="#khatam" x="80" y="70"/>
+      <use href="#khatam" x="200" y="40" transform="rotate(22 200 40)"/>
+      <use href="#khatam" x="320" y="90"/>
+      <use href="#khatam" x="140" y="180" transform="rotate(15 140 180)"/>
+      <use href="#khatam" x="280" y="210"/>
+      <use href="#khatam" x="360" y="300" transform="rotate(30 360 300)"/>
+      <use href="#khatam" x="220" y="330"/>
+    </g>
+    <g fill="var(--accent)" opacity="0.6">
+      <circle cx="80" cy="70" r="2.2"/>
+      <circle cx="280" cy="210" r="2.2"/>
+      <circle cx="220" cy="330" r="2.2"/>
+    </g>
+  </svg>
+
+  <p class="avail rv">Open to PFE internship · Feb – Jul 2027 · Casablanca</p>
+  <h1 class="rv rv2">I build AI products that <em>actually ship.</em></h1>
+  <p class="lede rv rv3">I'm <strong>Abdessalam Ouazri</strong>, a final-year AI &amp; Data Science engineering student at EMSI Casablanca. I founded <strong>maloi.ma</strong>, and I built a fraud-detection platform that runs in production at SRM Casablanca-Settat.</p>
+  <nav class="links rv rv4" aria-label="Contact links">
+    <a href="https://github.com/abdessalamouazri">GitHub</a>
+    <a href="https://maloi.ma">maloi.ma</a>
+    <a href="mailto:ouazri.abdessalam01@gmail.com">ouazri.abdessalam01@gmail.com</a>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap" id="work">
+    <p class="sec-label">
+      <svg width="14" height="14" viewBox="-28 -28 56 56" aria-hidden="true"><path d="M0 -26 L6.8 -9.2 L24 -16 L16.4 0.6 L26 7 L9.4 10.4 L10 26 L0 14 L-10 26 L-9.4 10.4 L-26 7 L-16.4 0.6 L-24 -16 L-6.8 -9.2 Z" fill="var(--accent)"/></svg>
+      Flagship work
+    </p>
+
+    <div class="flagship">
+      <article class="flag">
+        <div>
+          <p class="role">Founder · Legal-tech platform</p>
+          <h2><a href="https://maloi.ma">maloi.ma</a></h2>
+          <p>Moroccan law is scattered across PDFs and official bulletins. Maloi structures it into a single searchable platform — free, in French and Arabic. An AI-powered search module (RAG) is currently in development.</p>
+          <p class="stack-line"><b>Stack</b> · Next.js · PostgreSQL · Python data pipeline</p>
+          <a class="cta" href="https://maloi.ma">Visit the platform →</a>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="n">552</div><div class="d">laws structured</div></div>
+          <div class="fact"><div class="n">33,075</div><div class="d">articles searchable</div></div>
+          <div class="fact"><div class="n">23</div><div class="d">legal categories</div></div>
+        </div>
+      </article>
+
+      <article class="flag">
+        <div>
+          <p class="role">Engineer · SRM Casablanca-Settat</p>
+          <h2>Fraud detection, in production</h2>
+          <p>An image-analysis platform that helps field agents detect meter fraud — built end to end while studying, and deployed in production at the regional water &amp; electricity utility.</p>
+          <p class="stack-line"><b>Stack</b> · Spring Boot / Kotlin API · Angular dashboard · Flutter mobile app</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><div class="n serif">Live</div><div class="d">used by agents in the field</div></div>
+          <div class="fact"><div class="n">3</div><div class="d">apps: API, dashboard, mobile</div></div>
+          <div class="fact"><div class="n">1</div><div class="d">engineer, end to end</div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <p class="sec-label">
+      <svg width="14" height="14" viewBox="-28 -28 56 56" aria-hidden="true"><path d="M0 -26 L6.8 -9.2 L24 -16 L16.4 0.6 L26 7 L9.4 10.4 L10 26 L0 14 L-10 26 L-9.4 10.4 L-26 7 L-16.4 0.6 L-24 -16 L-6.8 -9.2 Z" fill="var(--accent)"/></svg>
+      Selected projects
+    </p>
+
+    <div class="proj-index">
+      <div class="proj"><a href="https://github.com/abdessalamouazri/taxi-demand-intelligence">
+        <span class="name">taxi-demand-intelligence</span>
+        <span class="desc">End-to-end Big Data platform forecasting NYC taxi demand, Lambda + medallion architecture.</span>
+        <span class="tech">Kafka · Spark · Delta Lake · MLflow · Airflow</span>
+      </a></div>
+      <div class="proj"><a href="https://github.com/abdessalamouazri/hospital-fl">
+        <span class="name">hospital-fl</span>
+        <span class="desc">Transparent federated learning on heart-disease data across five hospitals.</span>
+        <span class="tech">Flower · PyTorch · TypeScript</span>
+      </a></div>
+      <div class="proj"><a href="https://github.com/abdessalamouazri/infrasentinel">
+        <span class="name">infrasentinel</span>
+        <span class="desc">IoT agent that detects leaks and cracks in infrastructure, localises them and plans inspections.</span>
+        <span class="tech">LoRaWAN · Time series · GIS</span>
+      </a></div>
+      <div class="proj"><a href="https://github.com/abdessalamouazri/NeuraPDF">
+        <span class="name">NeuraPDF</span>
+        <span class="desc">Upload PDFs and chat with them through AI-powered natural-language queries.</span>
+        <span class="tech">Svelte · Embeddings · LLM</span>
+      </a></div>
+      <div class="proj"><a href="https://github.com/abdessalamouazri/sila">
+        <span class="name">sila</span>
+        <span class="desc">A quiet mobile app for acts of generosity — give, wait, connect.</span>
+        <span class="tech">Flutter · Dart</span>
+      </a></div>
+      <div class="proj"><a href="https://github.com/abdessalamouazri/nmap-vis">
+        <span class="name">nmap-vis</span>
+        <span class="desc">Visual web interface for Nmap — build scans visually, watch results on a radar.</span>
+        <span class="tech">TypeScript · Security tooling</span>
+      </a></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="stack">
+    <p class="sec-label">
+      <svg width="14" height="14" viewBox="-28 -28 56 56" aria-hidden="true"><path d="M0 -26 L6.8 -9.2 L24 -16 L16.4 0.6 L26 7 L9.4 10.4 L10 26 L0 14 L-10 26 L-9.4 10.4 L-26 7 L-16.4 0.6 L-24 -16 L-6.8 -9.2 Z" fill="var(--accent)"/></svg>
+      What I work with
+    </p>
+    <div class="stack-grid">
+      <div><h3>AI / Data</h3><p>Python, PyTorch, scikit-learn, Spark, Kafka, Airflow, MLflow, RAG &amp; embeddings, federated learning</p></div>
+      <div><h3>Backend</h3><p>Spring Boot (Kotlin/Java), Node.js, TypeScript, PostgreSQL, Neo4j, clean architecture, microservices</p></div>
+      <div><h3>Frontend &amp; Mobile</h3><p>Angular, Next.js, React, Svelte, Flutter</p></div>
+      <div><h3>Ops</h3><p>Docker, Kubernetes, CI/CD, Grafana, Linux</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="big">Looking for a PFE where we build a real product — <a href="mailto:ouazri.abdessalam01@gmail.com">let's talk</a>.</p>
+  <div class="foot-meta">
+    <span>Casablanca, Morocco</span>
+    <a href="mailto:ouazri.abdessalam01@gmail.com">ouazri.abdessalam01@gmail.com</a>
+    <a href="https://github.com/abdessalamouazri">github.com/abdessalamouazri</a>
+    <span>+212 694 610 451</span>
+  </div>
+</footer>
+
+</body>
+</html>
